@@ -2,17 +2,25 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <MicrosoftExtensionsVersion>11.0.1</MicrosoftExtensionsVersion>
+    <CSnakesRuntimeVersion>2.0.0-beta.357</CSnakesRuntimeVersion>
+  </PropertyGroup>
+  <!-- CSnakes beta.355 and Extensions 11 require .NET 10+. Keep the net10.0 library compatible with Extensions 10 hosts. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0' or '$(TargetFramework)' == 'net9.0'
+                            or ('$(MSBuildProjectName)' == 'DnsCore' and '$(TargetFramework)' == 'net10.0')">
+    <MicrosoftExtensionsVersion>10.0.16</MicrosoftExtensionsVersion>
+    <CSnakesRuntimeVersion>2.0.0-beta.354</CSnakesRuntimeVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="CSnakes.Runtime" Version="2.0.0-beta.350" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.11" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.11" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.11" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.11" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.11" />
-    <PackageVersion Include="MSTest" Version="4.4.0" />
-    <PackageVersion Include="NuGet.Versioning" Version="7.9.0" />
-    <PackageVersion Include="RentedListCore" Version="0.1.6" />
-    <PackageVersion Include="System.CommandLine" Version="2.0.11" />
+    <PackageVersion Include="CSnakes.Runtime" Version="$(CSnakesRuntimeVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="MSTest" Version="4.5.3" />
+    <PackageVersion Include="NuGet.Versioning" Version="8.0.1" />
+    <PackageVersion Include="RentedListCore" Version="0.2.3" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.1" />
   </ItemGroup>
 </Project>

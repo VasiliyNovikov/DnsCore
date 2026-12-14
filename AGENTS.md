@@ -17,7 +17,7 @@ dotnet test -m:1 --filter "FullyQualifiedName~DnsServerTests.ResolveA_Udp"
 # Run tests in a specific class
 dotnet test -m:1 --filter "ClassName~DnsServerTests"
 
-# Manual testing (console apps target net10.0 only)
+# Manual testing (console apps target net11.0 only)
 dotnet run --project DnsCore.TestServer -- -p 5553
 dotnet run --project DnsCore.TestClient -- -q example.com -s 127.0.0.1 -p 5553
 ```
@@ -26,7 +26,7 @@ Warnings are treated as errors (`TreatWarningsAsErrors`). Code style is enforced
 
 ## Architecture
 
-DnsCore is a lightweight .NET DNS client and server library targeting net8.0, net9.0, and net10.0.
+DnsCore is a lightweight .NET DNS client and server library targeting net8.0 (deprecated), net9.0, net10.0, and net11.0. The library and tests share `DnsCoreTargetFrameworks` in `Directory.Build.props`. Use the .NET 11 SDK to build the solution.
 
 **Projects:**
 - `DnsCore` — The library: client, server, model, transport, and encoding (`AllowUnsafeBlocks: true`)
@@ -87,8 +87,8 @@ DnsCore is a lightweight .NET DNS client and server library targeting net8.0, ne
 
 The GitHub Actions pipeline (`.github/workflows/pipeline.yml`) has three jobs:
 
-- **validate** — builds and tests across a matrix of runners: `ubuntu-latest` (x64), `ubuntu-24.04-arm` (arm64), `windows-latest` (x64), `windows-11-arm` (arm64), `macos-latest` (arm64). Sets up .NET 8.0, 9.0, 10.0. Uploads `.trx` test results as artifacts
-- **validate-big-endian** — uses QEMU to build and run the complete net10.0 test suite in an s390x Red Hat .NET SDK container. Installs Python 3.12 and BIND utilities from the package repository for the Python-backed client and external-tool server tests
+- **validate** — builds and tests across a matrix of runners: `ubuntu-latest` (x64), `ubuntu-24.04-arm` (arm64), `windows-latest` (x64), `windows-11-arm` (arm64), `macos-latest` (arm64). Sets up .NET 8.0, 9.0, 10.0, 11.0. Uploads `.trx` test results as artifacts
+- **validate-big-endian** — uses QEMU to build and run the complete net11.0 test suite in an s390x Red Hat .NET SDK container. Installs Python 3.12 and BIND utilities from the package repository for the Python-backed client and external-tool server tests
 - **publish** — packs and pushes to NuGet (runs only on master when `PUBLISH` variable is `true` or `auto`). Version is computed by `.github/workflows/package_version.cs`: reads base version from `DnsCore.csproj`, queries NuGet for existing versions, increments patch. Non-master branches get a `-beta-{run_id}` suffix
 
 ## Code Conventions

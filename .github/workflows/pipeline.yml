@@ -18,15 +18,16 @@ jobs:
           - macos-latest
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup .NET SDK
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             8.0.x
             9.0.x
             10.0.x
+            11.0.x
 
       - name: Build
         run: dotnet build -c Release
@@ -38,7 +39,7 @@ jobs:
         run: dotnet test -c Release --no-build -m:1 --logger trx --results-directory "TestResults-${{ matrix.os }}"
 
       - name: Upload Test Results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results-${{ matrix.os }}
           path: TestResults-${{ matrix.os }}
@@ -50,7 +51,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -63,8 +64,9 @@ jobs:
         run: |
           docker run --rm --platform linux/s390x --user 0 \
             -e DNSCORE_TEST_PYTHON_HOME=/opt/dnscore-python \
+            -e VSTEST_ARTIFACTS_BASE_DIRECTORY=/tmp \
             -v "${{ github.workspace }}:/src" -w /src \
-            registry.access.redhat.com/dotnet/sdk:10.0 /bin/bash -lc '
+            registry.access.redhat.com/dotnet/sdk:11.0 /bin/bash -lc '
             set -eu
             test "$(uname -m)" = "s390x"
             microdnf install -y python3.12 python3.12-devel python3.12-pip bind-utils
@@ -84,12 +86,12 @@ jobs:
             ln -s "$stdlib" /opt/dnscore-python/lib/python3.12
             export LD_LIBRARY_PATH="/opt/dnscore-python/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
             /opt/dnscore-python/bin/python3 -c "import sys; assert sys.byteorder == '\''big'\''; print(sys.version)"
-            dotnet build DnsCore.Tests/DnsCore.Tests.csproj -c Release -f net10.0
-            dotnet test DnsCore.Tests/DnsCore.Tests.csproj -c Release -f net10.0 --no-build -m:1 --logger trx --results-directory /src/TestResults-s390x -- RunConfiguration.TreatNoTestsAsError=true
+            dotnet build DnsCore.Tests/DnsCore.Tests.csproj -c Release -f net11.0
+            dotnet test DnsCore.Tests/DnsCore.Tests.csproj -c Release -f net11.0 --no-build -m:1 --logger trx --results-directory /src/TestResults-s390x -- RunConfiguration.TreatNoTestsAsError=true
           '
 
       - name: Upload Test Results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results-s390x
           path: TestResults-s390x
@@ -102,15 +104,16 @@ jobs:
       - validate-big-endian
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup .NET SDK
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
             8.0.x
             9.0.x
             10.0.x
+            11.0.x
 
       - name: Package Version
         id: package_version

@@ -1,5 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <TargetFrameworks>$(DnsCoreTargetFrameworks)</TargetFrameworks>
     <Version>0.3.0</Version>
     <PackageVersion>$(Version)</PackageVersion>
     <Authors>Vasyl Novikov</Authors>
@@ -8,6 +9,7 @@
     <PackageProjectUrl>https://github.com/VasiliyNovikov/DnsCore</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Added .NET 11 support. .NET 8 support is deprecated; migrate to .NET 10 or 11.</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/VasiliyNovikov/DnsCore</RepositoryUrl>
     <RepositoryType>Git</RepositoryType>
     <PackageTags>dns</PackageTags>
@@ -15,9 +17,11 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' != 'net11.0'">
     <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="RentedListCore" />
   </ItemGroup>
   <ItemGroup>
