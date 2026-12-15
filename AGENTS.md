@@ -17,7 +17,7 @@ dotnet test -m:1 --filter "FullyQualifiedName~DnsServerTests.ResolveA_Udp"
 # Run tests in a specific class
 dotnet test -m:1 --filter "ClassName~DnsServerTests"
 
-# Manual testing (console apps target net10.0 only)
+# Manual testing (console apps target net11.0 only)
 dotnet run --project DnsCore.TestServer -- -p 5553
 dotnet run --project DnsCore.TestClient -- -q example.com -s 127.0.0.1 -p 5553
 ```
@@ -26,7 +26,7 @@ Warnings are treated as errors (`TreatWarningsAsErrors`). Code style is enforced
 
 ## Architecture
 
-DnsCore is a lightweight .NET DNS client and server library targeting net8.0, net9.0, and net10.0.
+DnsCore is a lightweight .NET DNS client and server library targeting net10.0 and net11.0. The library and tests share `DnsCoreTargetFrameworks` in `Directory.Build.props`. Use the .NET 11 SDK to build the solution.
 
 **Projects:**
 - `DnsCore` — The library: client, server, model, transport, and encoding (`AllowUnsafeBlocks: true`)
@@ -65,7 +65,6 @@ DnsCore is a lightweight .NET DNS client and server library targeting net8.0, ne
   - `DnsTransportBuffer` (struct) — `ArrayPool<byte>`-backed memory pooling with `Resize()` and `Move()` semantics
   - `DnsSocketExtensions` — async UDP send/receive, TCP framed send/receive (2-byte length prefix), socket accept/connect helpers. Wraps `SocketException` → `DnsSocketException`
   - `DnsDefaults` — Port=53, DefaultUdpMessageSize=256, MaxUdpMessageSize=512, DefaultTcpMessageSize=1024, MaxTcpMessageSize=65535
-  - Backport polyfills for pre-net9.0: `Lock` class, `Task.WhenAny(ReadOnlySpan<Task>)`, `ArgumentOutOfRangeException` for `TimeSpan`
 - `IO/` — `DnsReader`/`DnsWriter` (both `ref struct` for zero-allocation stack use). Read/write big-endian integers via `IBinaryInteger<T>`. Support DNS message compression (RFC 1035) via offset↔name dictionaries
 - `Model/Encoding/` — `DnsRequestEncoder`/`DnsResponseEncoder` (public static Encode/Decode methods). Internally: `DnsRawMessageEncoder` handles header + sections, `DnsNameEncoder` handles name compression (pointer = offset | 0xC000), `DnsRecordEncoder` dispatches to type-specific data encoders. Internal registrations may restrict supported DNS classes; omitted restrictions support all classes, and unmatched types/classes select the raw codec, subject to existing raw-record safety checks. PX is restricted to `DnsClass.IN`; other built-in registrations remain unrestricted. Throws `FormatException` on any encoding/decoding error
 
@@ -87,8 +86,8 @@ DnsCore is a lightweight .NET DNS client and server library targeting net8.0, ne
 
 The GitHub Actions pipeline (`.github/workflows/pipeline.yml`) has three jobs:
 
-- **validate** — builds and tests across a matrix of runners: `ubuntu-latest` (x64), `ubuntu-24.04-arm` (arm64), `windows-latest` (x64), `windows-11-arm` (arm64), `macos-latest` (arm64). Sets up .NET 8.0, 9.0, 10.0. Uploads `.trx` test results as artifacts
-- **validate-big-endian** — uses QEMU to build and run the complete net10.0 test suite in an s390x Red Hat .NET SDK container. Installs Python 3.12 and BIND utilities from the package repository for the Python-backed client and external-tool server tests
+- **validate** — builds and tests across a matrix of runners: `ubuntu-latest` (x64), `ubuntu-24.04-arm` (arm64), `windows-latest` (x64), `windows-11-arm` (arm64), `macos-latest` (arm64). Sets up .NET 10.0 and 11.0. Uploads `.trx` test results as artifacts
+- **validate-big-endian** — uses QEMU to build and run the complete net11.0 test suite in an s390x Red Hat .NET SDK container. Installs Python 3.12 and BIND utilities from the package repository for the Python-backed client and external-tool server tests
 - **publish** — packs and pushes to NuGet (runs only on master when `PUBLISH` variable is `true` or `auto`). Version is computed by `.github/workflows/package_version.cs`: reads base version from `DnsCore.csproj`, queries NuGet for existing versions, increments patch. Non-master branches get a `-beta-{run_id}` suffix
 
 ## Code Conventions
