@@ -3,16 +3,11 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <MicrosoftExtensionsVersion>11.0.1</MicrosoftExtensionsVersion>
-    <CSnakesRuntimeVersion>2.0.0-beta.357</CSnakesRuntimeVersion>
-  </PropertyGroup>
-  <!-- CSnakes beta.355 and Extensions 11 require .NET 10+. Keep the net10.0 library compatible with Extensions 10 hosts. -->
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0' or '$(TargetFramework)' == 'net9.0'
-                            or ('$(MSBuildProjectName)' == 'DnsCore' and '$(TargetFramework)' == 'net10.0')">
-    <MicrosoftExtensionsVersion>10.0.16</MicrosoftExtensionsVersion>
-    <CSnakesRuntimeVersion>2.0.0-beta.354</CSnakesRuntimeVersion>
+    <!-- Keep the net10.0 library compatible with Extensions 10 hosts. -->
+    <MicrosoftExtensionsVersion Condition="'$(MSBuildProjectName)' == 'DnsCore' and '$(TargetFramework)' == 'net10.0'">10.0.16</MicrosoftExtensionsVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="CSnakes.Runtime" Version="$(CSnakesRuntimeVersion)" />
+    <PackageVersion Include="CSnakes.Runtime" Version="2.0.0-beta.357" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="$(MicrosoftExtensionsVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(MicrosoftExtensionsVersion)" />
