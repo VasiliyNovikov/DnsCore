@@ -1,5 +1,5 @@
 # DNS Core
-A lightweight DNS client and server for .NET 8, 9, and 10.
+A lightweight DNS client and server for .NET.
 
 [![DnsCore release](https://img.shields.io/nuget/v/DnsCore)](https://www.nuget.org/packages/DnsCore/)
 [![DnsCore download count](https://img.shields.io/nuget/dt/DnsCore)](https://www.nuget.org/packages/DnsCore/)
@@ -11,7 +11,7 @@ A lightweight DNS client and server for .NET 8, 9, and 10.
 - **UDP & TCP** — full support for both transport protocols
 - **Hosting integration** — `AddDns()` extensions for `Microsoft.Extensions.Hosting`
 - **Typed records** — A, AAAA, NS, MD, MF, CNAME, DNAME, SOA, MB, MG, MR, PTR, MINFO, MX, TXT, RP, SRV, and PX (IN class)
-- **Targets** — net8.0, net9.0, net10.0
+- **Targets** — net10.0, net11.0
 - **Platforms** — Linux x64, Linux arm64, Windows x64, Windows arm64, macOS arm64
 
 ## Getting started
@@ -20,7 +20,9 @@ A lightweight DNS client and server for .NET 8, 9, and 10.
 dotnet add package DnsCore
 ```
 
-See the [client example](DnsCore.TestClient/Program.cs) for querying DNS servers and the [server example](DnsCore.TestServer/Program.cs) for handling requests with `AddDns()`.
+On .NET 10, update any direct references to `Microsoft.Extensions.Hosting.Abstractions` and `Microsoft.Extensions.Logging.Abstractions` to 10.0.16 or later. .NET 11 includes both in the shared framework.
+
+The [client example](DnsCore.TestClient/Program.cs) and [server example](DnsCore.TestServer/Program.cs) target .NET 11 and demonstrate querying DNS servers and handling requests with `AddDns()`.
 
 ## Limitations
 

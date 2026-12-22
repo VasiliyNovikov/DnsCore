@@ -11,6 +11,8 @@ using DnsCore.Model;
 
 using RentedListCore;
 
+using DnsResolver = DnsCore.Client.Resolver.DnsResolver;
+
 namespace DnsCore.Client;
 
 public sealed class DnsClient : IAsyncDisposable

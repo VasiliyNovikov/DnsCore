@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>0.3.0</Version>
+    <Version>0.4.0</Version>
     <PackageVersion>$(Version)</PackageVersion>
     <Authors>Vasyl Novikov</Authors>
     <Description>.NET lightweight DNS server &amp; client</Description>
@@ -8,6 +8,7 @@
     <PackageProjectUrl>https://github.com/VasiliyNovikov/DnsCore</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Added .NET 11 support. DnsCore now requires .NET 10 or later.</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/VasiliyNovikov/DnsCore</RepositoryUrl>
     <RepositoryType>Git</RepositoryType>
     <PackageTags>dns</PackageTags>
@@ -15,9 +16,11 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
     <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="RentedListCore" />
   </ItemGroup>
   <ItemGroup>
