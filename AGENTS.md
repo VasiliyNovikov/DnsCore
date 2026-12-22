@@ -88,7 +88,7 @@ The GitHub Actions pipeline (`.github/workflows/pipeline.yml`) has three jobs:
 
 - **validate** — builds and tests across a matrix of runners: `ubuntu-latest` (x64), `ubuntu-24.04-arm` (arm64), `windows-latest` (x64), `windows-11-arm` (arm64), `macos-latest` (arm64). Sets up .NET 10.0 and 11.0. Uploads `.trx` test results as artifacts
 - **validate-big-endian** — uses QEMU to build and run the complete net11.0 test suite in an s390x Red Hat .NET SDK container. Installs Python 3.12 and BIND utilities from the package repository for the Python-backed client and external-tool server tests
-- **publish** — packs and pushes to NuGet (runs only on master when `PUBLISH` variable is `true` or `auto`). Version is computed by `.github/workflows/package_version.cs`: reads base version from `DnsCore.csproj`, queries NuGet for existing versions, increments patch. Non-master branches get a `-beta-{run_id}` suffix
+- **publish** — packs and pushes to NuGet. With the `PUBLISH` variable set to `auto` it runs only on master; `true` also publishes from pull request runs. Authenticates with NuGet Trusted Publishing: `NuGet/login` exchanges the job's GitHub OIDC token (`id-token: write`) for a short-lived API key. The `NUGET_USER` variable is the nuget.org username of the policy creator. The nuget.org policy matches the repository and workflow file name, so renaming either requires updating the policy. Version is computed by `.github/workflows/package_version.cs`: reads base version from `DnsCore.csproj`, queries NuGet for existing versions, increments patch. Non-master branches get a `-beta-{run_id}` suffix
 
 ## Code Conventions
 
