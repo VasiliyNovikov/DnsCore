@@ -26,7 +26,7 @@ Warnings are treated as errors (`TreatWarningsAsErrors`). Code style is enforced
 
 ## Architecture
 
-DnsCore is a lightweight .NET DNS client and server library targeting net10.0 and net11.0. The library and tests share `DnsCoreTargetFrameworks` in `Directory.Build.props`. Use the .NET 11 SDK to build the solution.
+DnsCore is a lightweight .NET DNS client and server library targeting net10.0 and net11.0. The library and tests inherit `TargetFrameworks` from `Directory.Build.props`. Use the .NET 11 SDK to build the solution.
 
 **Projects:**
 - `DnsCore` — The library: client, server, model, transport, and encoding (`AllowUnsafeBlocks: true`)

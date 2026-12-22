@@ -1,6 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>$(DnsCoreTargetFrameworks)</TargetFrameworks>
     <Version>0.4.0</Version>
     <PackageVersion>$(Version)</PackageVersion>
     <Authors>Vasyl Novikov</Authors>
